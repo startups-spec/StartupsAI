@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Test</title>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="module">
+        console.log("Test script starting...");
+        
+        // Test if we can reach the server
+        fetch('/src/main.tsx')
+            .then(response => {
+                console.log("Fetch response:", response.status);
+                return response.text();
+            })
+            .then(content => {
+                console.log("Content length:", content.length);
+                console.log("First 200 chars:", content.substring(0, 200));
+            })
+            .catch(error => {
+                console.error("Fetch error:", error);
+            });
+            
+        // Test if root element exists
+        const root = document.getElementById('root');
+        if (root) {
+            console.log("✅ Root element found");
+            root.innerHTML = '<div style="padding: 20px; color: green;">✅ Root element found - React should mount here</div>';
+        } else {
+            console.error("❌ Root element not found");
+        }
+    </script>
+</body>
+</html>
